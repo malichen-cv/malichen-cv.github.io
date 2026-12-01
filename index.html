@@ -5,89 +5,103 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lichen Ma · Homepage</title>
   <meta name="description" content="Lichen Ma at Xi’an Jiaotong University. Research in generative AI, multimodal understanding, image and video generation, AI agents, post-training, and reinforcement learning.">
-  <meta name="theme-color" content="#0066cc">
+  <meta name="theme-color" content="#ffffff">
   <style>
-    :root { color-scheme: light; --ink: #494e52; --heading: #30363b; --muted: #606b74; --blue: #0066cc; --link: #224b8d; --line: #e9edef; }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
-    body { margin: 0; background: #fff; color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 1rem; line-height: 1.65; }
-    a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .18em; }
-    a:hover { color: var(--blue); }
-    a, button, summary { -webkit-tap-highlight-color: transparent; }
-    :focus-visible { outline: 3px solid #67a9ed; outline-offset: 4px; }
-    [hidden] { display: none !important; }
-    .skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 100; padding: .6rem 1rem; background: white; }
-    .skip-link:focus { top: .5rem; }
-    .wrap { width: min(100% - 4rem, 80rem); margin-inline: auto; }
-    .masthead { position: sticky; top: 0; z-index: 20; background: var(--blue); border-bottom: 1px solid #0055aa; }
-    .nav-wrap { display: flex; align-items: center; gap: 3rem; min-height: 4rem; }
-    .home-link { color: white; font-size: 1.12rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
-    nav { display: flex; align-items: center; gap: 2rem; }
-    nav a { padding: 1.1rem 0; color: white; font-size: 1rem; text-decoration: none; white-space: nowrap; }
-    .masthead a:hover { color: white; text-decoration: underline; }
-    .layout { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: 3.5rem; padding-top: 2.8rem; padding-bottom: 2rem; }
-    .profile { position: sticky; top: 6.5rem; align-self: start; overflow-wrap: break-word; }
-    h1 { color: var(--heading); font-size: 1.75rem; letter-spacing: -.03em; line-height: 1.25; margin: 0 0 1.1rem; }
-    .profile p { margin: 0 0 .8rem; font-size: .95rem; }
-    .profile .affiliation { color: var(--heading); font-weight: 600; }
-    .profile .profile-detail { color: var(--muted); font-size: .875rem; }
-    .profile-links { list-style: none; margin: 1.3rem 0 0; padding: 0; }
-    .profile-links a { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem 0; font-size: .95rem; text-decoration: none; }
-    .profile-links a:hover { text-decoration: underline; }
-    .profile-links svg { width: 1.15rem; height: 1.15rem; flex: none; }
-    main { min-width: 0; }
-    section { margin-bottom: 2.25rem; scroll-margin-top: 6rem; }
-    h2 { color: var(--heading); font-size: 1.6rem; font-weight: 650; letter-spacing: -.02em; line-height: 1.4; margin: 0 0 1.15rem; padding-bottom: .55rem; border-bottom: 1px solid var(--line); }
-    p { margin: 0 0 .85rem; }
-    strong { font-weight: 650; color: var(--heading); }
-    #about p { line-height: 1.8; }
-    .education-entry { display: flex; align-items: center; gap: 1.25rem; padding: .4rem 0; margin: 0 0 1rem; }
-    .institution-logo { width: 4.5rem; height: 4.5rem; object-fit: contain; flex: none; }
-    .entry-body { min-width: 0; flex: 1; }
-    .entry-top { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem 1.5rem; flex-wrap: wrap; }
-    .entry-top h3 { font-size: 1rem; margin: 0; color: var(--heading); font-weight: 650; }
-    .date { font-size: .875rem; color: var(--muted); white-space: nowrap; }
-    .entry-detail { font-size: .9375rem; margin: .2rem 0 0; }
-    .entry-note { font-size: .875rem; color: var(--muted); margin: .15rem 0 0; }
-    .experience-entry { padding: .55rem 0 .85rem; }
-    .experience-entry + .experience-entry { padding-top: .85rem; border-top: 1px solid var(--line); }
-    .section-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .3rem 1rem; padding-bottom: .55rem; border-bottom: 1px solid var(--line); margin-bottom: .5rem; }
-    .section-heading h2 { margin: 0; padding: 0; border: 0; }
-    .section-heading > a { font-size: .875rem; }
-    .publication { padding: 1.35rem 0; border-bottom: 1px solid var(--line); }
-    .featured { display: grid; grid-template-columns: minmax(0, .35fr) minmax(0, .65fr); gap: 1.6rem; align-items: center; padding: 1.8rem 0; }
-    .paper-figure { display: block; }
-    .paper-figure img { display: block; width: 100%; height: auto; max-height: 17rem; object-fit: contain; background: white; border: 1px solid #edf0f2; box-shadow: 2px 3px 8px #172b4d18; }
-    .paper-content { min-width: 0; }
-    .paper-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .65rem; margin-bottom: .5rem; font-size: .875rem; }
-    .venue { color: var(--link); font-weight: 600; }
-    .featured .venue { color: white; background: #00369f; padding: .1rem .6rem; font-weight: 500; }
-    .author-role { color: var(--muted); font-size: .8125rem; }
-    .publication .paper-title { margin: 0 0 .45rem; font-size: 1.0625rem; line-height: 1.45; font-weight: 650; }
-    .publication .paper-title a { color: var(--heading); text-decoration: none; }
-    .publication .paper-title a:hover { color: var(--link); text-decoration: underline; }
-    .authors { font-size: .875rem; line-height: 1.65; margin-bottom: .45rem; }
-    .authors strong { text-decoration: underline; text-underline-offset: .18em; }
-    .author-toggle { border: 0; padding: .1rem .25rem; margin-left: .2rem; background: none; color: var(--link); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: .15em; }
-    .paper-links { display: flex; flex-wrap: wrap; gap: .35rem .7rem; font-size: .875rem; margin-bottom: .5rem; }
-    .paper-links a { font-weight: 600; text-decoration: none; }
-    .paper-links a:hover { text-decoration: underline; }
-    .paper-summary { margin-bottom: 0; font-size: .9375rem; line-height: 1.65; }
-    .publication-group { font-size: 1.25rem; font-weight: 600; color: var(--heading); margin: 2.2rem 0 .3rem; padding-bottom: .6rem; border-bottom: 1px solid var(--line); }
-    .more-papers { margin-top: 1.5rem; }
-    .more-papers > summary { width: fit-content; color: var(--link); font-weight: 600; cursor: pointer; padding: .35rem 0; }
-    .page-footer { margin-top: 2.7rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .875rem; color: var(--muted); display: flex; justify-content: space-between; gap: 1rem; }
-    @media (max-width: 64rem) { .wrap { width: calc(100% - 3rem); } .layout { grid-template-columns: 12rem minmax(0, 1fr); gap: 2rem; } nav { gap: 1.25rem; } .featured { grid-template-columns: 1fr; gap: 1.1rem; } .paper-figure { max-width: 26rem; } }
-    @media (max-width: 46rem) { html { scroll-padding-top: 8rem; } .wrap { width: calc(100% - 2rem); } .nav-wrap { flex-wrap: wrap; gap: 0 1.5rem; padding-top: .65rem; } .home-link { width: 100%; } nav { width: 100%; gap: 1.3rem; overflow-x: auto; } nav a { padding: .65rem 0; font-size: .875rem; } .layout { grid-template-columns: 1fr; gap: 1.8rem; padding-top: 1.8rem; } .profile { position: static; padding-bottom: 1.2rem; border-bottom: 1px solid var(--line); } h1 { margin-bottom: .75rem; } .profile p { margin-bottom: .4rem; } .profile-links { margin-top: .6rem; } section { scroll-margin-top: 8rem; } h2 { font-size: 1.45rem; } .institution-logo { width: 3.5rem; height: 3.5rem; } .education-entry { gap: .85rem; align-items: flex-start; } .entry-top { flex-direction: column; } .featured { padding: 1.5rem 0; } }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    @media print { .masthead, .skip-link, .author-toggle, .more-papers > summary { display: none !important; } .wrap { width: 100%; } .layout { display: block; } .profile { position: static; margin-bottom: 2rem; } .author-extra[hidden] { display: inline !important; } .more-papers > :not(summary) { display: block !important; } .publication { break-inside: avoid; } .featured { grid-template-columns: 1fr 2fr; } }
+:root { color-scheme: light; --ink: #465264; --heading: #172536; --muted: #667387; --blue: #315f91; --link: #315f91; --line: #e3e9ef; --surface: #f5f8fb; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
+body { margin: 0; background: #fff; color: var(--ink); font: 1rem/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: #dce9f7; color: #172536; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { color: var(--heading); }
+a, button, summary { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid #547fa8; outline-offset: 5px; border-radius: 2px; }
+[hidden] { display: none !important; }
+.skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 100; padding: .6rem 1rem; background: #fff; }
+.skip-link:focus { top: .5rem; }
+.wrap { width: min(100% - 5rem, 78rem); margin-inline: auto; }
+.masthead { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.95); border-bottom: 1px solid var(--line); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: 5rem; }
+.home-link { color: var(--heading); font: 600 1.25rem/1.3 Georgia, "Times New Roman", serif; letter-spacing: -.025em; text-decoration: none; white-space: nowrap; }
+nav { display: flex; align-items: center; gap: 2rem; }
+nav a { position: relative; padding: 1.6rem 0; color: var(--muted); font-size: .875rem; font-weight: 500; text-decoration: none; white-space: nowrap; transition: color .18s; }
+nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 1rem; height: 1px; background: var(--link); transform: scaleX(0); transform-origin: left; transition: transform .18s; }
+nav a:hover::after, nav a:focus-visible::after { transform: scaleX(1); }
+.layout { display: grid; grid-template-columns: 14.5rem minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 5rem); padding-top: 4.5rem; padding-bottom: 2.5rem; }
+.profile { position: sticky; top: 8rem; align-self: start; overflow-wrap: break-word; }
+h1 { color: var(--heading); font: 400 clamp(2.7rem, 3.6vw, 3.3rem)/1.08 Georgia, "Times New Roman", serif; letter-spacing: -.055em; margin: 0 0 1.65rem; }
+.profile p { margin: 0 0 1.15rem; font-size: .9375rem; line-height: 1.7; }
+.profile .affiliation { color: var(--heading); font-weight: 600; }
+.profile .profile-detail { color: var(--muted); font-size: .875rem; line-height: 1.8; }
+.profile-links { list-style: none; margin: 1.7rem 0 0; padding: 1.15rem 0 0; border-top: 1px solid var(--line); }
+.profile-links li + li { margin-top: .3rem; }
+.profile-links a { display: inline-flex; align-items: center; gap: .6rem; padding: .35rem 0; font-size: .875rem; text-decoration: none; }
+.profile-links a:hover { text-decoration: underline; }
+.profile-links svg { width: 1.1rem; height: 1.1rem; flex: none; color: var(--muted); }
+main { min-width: 0; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr); column-gap: 2.5rem; align-items: start; }
+section { min-width: 0; margin-bottom: 3.7rem; scroll-margin-top: 7rem; }
+#about, #research, .page-footer { grid-column: 1 / -1; }
+h2 { color: var(--heading); font: 400 1.85rem/1.3 Georgia, "Times New Roman", serif; letter-spacing: -.035em; margin: 0 0 1.5rem; }
+p { margin: 0 0 1rem; }
+strong { font-weight: 600; color: var(--heading); }
+#about { padding-bottom: 2.8rem; border-bottom: 1px solid var(--line); margin-bottom: 2.8rem; }
+#about h2 { margin-bottom: 1.4rem; }
+#about p { line-height: 1.9; max-width: 53rem; }
+#about p:first-of-type { font-size: 1.2rem; line-height: 1.8; color: #344359; }
+#about p:last-child { margin-bottom: 0; }
+#education h2, #experience h2 { font: 600 .8125rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .14em; text-transform: uppercase; padding-bottom: .85rem; border-bottom: 1px solid var(--line); margin-bottom: 1.1rem; }
+.education-entry { display: flex; align-items: flex-start; gap: 1rem; padding: .5rem 0; margin-bottom: 1.1rem; }
+.institution-logo { width: 3rem; height: 3rem; object-fit: contain; flex: none; margin-top: .2rem; }
+.entry-body { min-width: 0; flex: 1; }
+.entry-top { display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; }
+.entry-top h3 { font-size: .9375rem; line-height: 1.6; margin: 0; color: var(--heading); font-weight: 600; }
+.date { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.entry-detail { font-size: .875rem; margin: .25rem 0 0; }
+.entry-note { font-size: .875rem; color: var(--muted); margin: .15rem 0 0; }
+.experience-entry { padding: .5rem 0 1.45rem; }
+.experience-entry + .experience-entry { padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.section-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem; padding-bottom: 1.25rem; margin-bottom: .4rem; }
+.section-heading h2 { margin: 0; }
+.section-heading > a { font-size: .875rem; text-decoration: none; border-bottom: 1px solid #bacbdc; }
+.publication { padding: 1.6rem 0; border-bottom: 1px solid var(--line); }
+.featured { display: grid; grid-template-columns: minmax(0, .36fr) minmax(0, .64fr); gap: 1.5rem; align-items: center; padding: 1.6rem; margin-bottom: 1.1rem; border: 1px solid var(--line); border-radius: .85rem; background: #fff; transition: border-color .2s, box-shadow .2s; }
+.featured:hover { border-color: #bfcfdf; box-shadow: 0 8px 30px rgba(30,55,85,.045); }
+.paper-figure { display: flex; align-items: center; justify-content: center; background: var(--surface); border: 1px solid #edf1f5; border-radius: .5rem; padding: .6rem; min-width: 0; }
+.paper-figure img { display: block; width: 100%; height: auto; max-height: 17rem; object-fit: contain; background: #fff; }
+.paper-content { min-width: 0; }
+.paper-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .65rem; margin-bottom: .7rem; font-size: .8125rem; line-height: 1.6; }
+.venue { color: #38597c; font-weight: 600; }
+.featured .venue { padding: .2rem .55rem; background: #edf3f9; border-radius: .25rem; }
+.author-role { color: #00875a; font-size: .8125rem; font-weight: 700; }
+.publication .paper-title { margin: 0 0 .65rem; font-size: 1.0625rem; line-height: 1.55; font-weight: 600; letter-spacing: -.012em; }
+.publication .paper-title a { color: var(--heading); text-decoration: none; }
+.publication .paper-title a:hover { color: var(--link); text-decoration: underline; }
+.authors { color: var(--muted); font-size: .875rem; line-height: 1.8; margin-bottom: .7rem; }
+.authors strong { color: #263d55; font-weight: 650; }
+sup { font-size: .72em; line-height: 0; }
+.authors sup { color: #000; font-weight: 800; }
+.author-toggle { border: 0; padding: .1rem .15rem; margin-left: .2rem; background: none; color: var(--link); font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: #bccbd8; text-underline-offset: .2em; }
+.paper-links { display: flex; flex-wrap: wrap; gap: .4rem .5rem; font-size: .875rem; margin-bottom: .75rem; }
+.paper-links a { padding: .15rem .6rem; color: #38597c; border: 1px solid #dbe4ed; border-radius: .3rem; font-weight: 500; text-decoration: none; transition: background .15s; }
+.paper-links a:hover { background: #edf3f9; }
+.paper-summary { margin-bottom: 0; color: #586577; font-size: .9375rem; line-height: 1.75; }
+.publication-group { font: 400 1.55rem/1.4 Georgia, "Times New Roman", serif; letter-spacing: -.025em; color: var(--heading); margin: 3rem 0 .2rem; padding-bottom: .8rem; border-bottom: 1px solid var(--line); }
+.more-papers { margin-top: 1.7rem; }
+.more-papers > summary { width: fit-content; color: var(--link); font-size: .875rem; font-weight: 500; cursor: pointer; padding: .55rem .9rem; border: 1px solid var(--line); border-radius: .4rem; background: #fafbfd; }
+.page-footer { margin-top: .5rem; padding: 1.5rem 0 .5rem; border-top: 1px solid var(--line); font-size: .8125rem; color: var(--muted); display: flex; justify-content: space-between; gap: 1rem; }
+.page-footer a { text-decoration: none; }
+@media (max-width: 70rem) { .wrap { width: calc(100% - 3.5rem); } .layout { grid-template-columns: 12.5rem minmax(0, 1fr); gap: 2.5rem; } .featured { grid-template-columns: 1fr; gap: 1.2rem; } .paper-figure { max-width: 28rem; } main { column-gap: 1.8rem; } }
+@media (max-width: 52rem) { main { grid-template-columns: 1fr; } #education, #experience { grid-column: 1 / -1; } section { margin-bottom: 2.7rem; } .layout { grid-template-columns: 11.5rem minmax(0, 1fr); gap: 2rem; padding-top: 3rem; } nav { gap: 1.3rem; } h1 { font-size: 2.6rem; } }
+@media (max-width: 42rem) { html { scroll-padding-top: 8rem; } .wrap { width: calc(100% - 2.5rem); } .nav-wrap { flex-wrap: wrap; gap: 0; padding-top: .8rem; } .home-link { width: 100%; font-size: 1.15rem; } nav { width: 100%; gap: 1.4rem; overflow-x: auto; } nav a { padding: .8rem 0; font-size: .875rem; } nav a::after { bottom: .45rem; } .layout { grid-template-columns: 1fr; gap: 2.4rem; padding-top: 2.7rem; } .profile { position: static; padding-bottom: 1.7rem; border-bottom: 1px solid var(--line); } h1 { font-size: 3.2rem; margin-bottom: 1.2rem; } .profile p { margin-bottom: .7rem; } .profile-links { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; margin-top: 1rem; padding-top: 0; border-top: 0; } .profile-links li + li { margin-top: 0; } h2 { font-size: 1.7rem; } #about p:first-of-type { font-size: 1.1rem; } #about { padding-bottom: 2rem; } section { scroll-margin-top: 8rem; } .featured { padding: 1.1rem; border-radius: .65rem; } .paper-figure { max-width: none; } .publication .paper-title { font-size: 1rem; } .section-heading { gap: .6rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+@media print { .masthead, .skip-link, .author-toggle, .more-papers > summary { display: none !important; } .wrap { width: 100%; } .layout, main { display: block; } .profile { position: static; margin-bottom: 2rem; } .author-extra[hidden] { display: inline !important; } .more-papers > :not(summary) { display: block !important; } .publication { break-inside: avoid; box-shadow: none; } .featured { grid-template-columns: 1fr 2fr; } }
   </style>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="wrap nav-wrap">
-      <a class="home-link" href="#top">Homepage</a>
+      <a class="home-link" href="#top">Lichen Ma</a>
       <nav aria-label="Main navigation">
         <a href="#about">About Me</a>
         <a href="#education">Education</a>
@@ -109,9 +123,8 @@
     <main id="main">
       <section id="about">
         <h2>Biography</h2>
-        <p>I am <strong>Lichen Ma</strong>, a <strong>part-time Ph.D. student at Xi’an Jiaotong University</strong>. I began my doctoral studies in 2026 and expect to graduate in 2030.</p>
+        <p>I am <strong>Lichen Ma</strong>, a <strong>researcher at JD.com</strong> and a <strong>part-time Ph.D. student at Xi’an Jiaotong University</strong>.</p>
         <p>My research focuses on <strong>generative AI (AIGC)</strong> and <strong>multimodal understanding</strong>, with particular interests in image generation and editing, AI agents, video generation, model post-training, and reinforcement learning.</p>
-        <p>I received my master’s degree from Xi’an Jiaotong University in 2021.</p>
       </section>
       <section id="education">
         <h2>Education</h2>
@@ -148,7 +161,7 @@
           <p class="paper-meta"><span class="venue">NeurIPS 2026 · Accepted</span></p>
           <h3 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2605.17759">FrequencyBooster: Full-Frequency Modeling for High-Fidelity Pixel Diffusion</a></h3>
           <p class="authors" lang="en"><strong>Lichen Ma</strong>, Zipeng Guo, Yu He<span class="author-extra" id="authors-2605.17759">, Xiaolong Fu, Luohang Liu, Jingling Fu, Junshi Huang, Yan Li</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2605.17759" data-count="5" hidden>Show fewer authors</button></p>
-          <p class="paper-links"><a href="https://arxiv.org/abs/2605.17759">[Paper]</a> <a href="https://arxiv.org/pdf/2605.17759">[PDF]</a></p>
+          <p class="paper-links"><a href="https://arxiv.org/abs/2605.17759">Paper</a> <a href="https://arxiv.org/pdf/2605.17759">PDF</a></p>
           <p class="paper-summary">Models both global semantics and high-frequency details to improve image quality in pixel-space diffusion.</p>
           </div>
         </article>
@@ -158,7 +171,7 @@
           <p class="paper-meta"><span class="venue">AAAI 2026 · Accepted</span></p>
           <h3 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2601.08321">UM-Text: A Unified Multimodal Model for Image Understanding and Visual Text Editing</a></h3>
           <p class="authors" lang="en"><strong>Lichen Ma</strong>, Xiaolong Fu, Gaojing Zhou<span class="author-extra" id="authors-2601.08321">, Zipeng Guo, Ting Zhu, Yichun Liu, Yu Shi, Jason Li, Junshi Huang</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2601.08321" data-count="6" hidden>Show fewer authors</button></p>
-          <p class="paper-links"><a href="https://arxiv.org/abs/2601.08321">[Paper]</a> <a href="https://arxiv.org/pdf/2601.08321">[PDF]</a></p>
+          <p class="paper-links"><a href="https://arxiv.org/abs/2601.08321">Paper</a> <a href="https://arxiv.org/pdf/2601.08321">PDF</a></p>
           <p class="paper-summary">Unifies image understanding and visual text editing to generate accurate, stylistically consistent text from natural language instructions.</p>
           </div>
         </article>
@@ -168,7 +181,7 @@
           <p class="paper-meta"><span class="venue">NeurIPS 2026 · Accepted</span><span class="author-role">Project Lead</span></p>
           <h3 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2607.00920">GMO-E<sup>2</sup>DIT: Grounded Multi-Operation Editing for E-Commerce Images</a></h3>
           <p class="authors" lang="en">Zipeng Guo<sup>*</sup>, Xiaoan Liu<sup>*</sup>, <strong>Lichen Ma</strong><sup>*</sup><span class="author-extra" id="authors-2607.00920">, Cheng Wang, Yu He, Xiaolong Fu, Jingling Fu, Xinyuan Shan, Shaojie Guo, Luohang Liu, Junshi Huang, Yan Li</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2607.00920" data-count="9" hidden>Show fewer authors</button></p>
-          <p class="paper-links"><a href="https://arxiv.org/abs/2607.00920">[Paper]</a> <a href="https://arxiv.org/pdf/2607.00920">[PDF]</a></p>
+          <p class="paper-links"><a href="https://arxiv.org/abs/2607.00920">Paper</a> <a href="https://arxiv.org/pdf/2607.00920">PDF</a></p>
           <p class="paper-summary">Combines a vision-language agent with an image editor for planning, execution, and reflection across multiple operations and editing turns in e-commerce images.</p>
           </div>
         </article>
@@ -178,7 +191,7 @@
           <p class="paper-meta"><span class="venue">ECCV 2026 · Accepted</span><span class="author-role">Project Lead</span></p>
           <h3 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2606.27760">PixelU: A U-Shaped Transformer for Efficient End-to-End Pixel Diffusion</a></h3>
           <p class="authors" lang="en">Zipeng Guo<sup>*</sup>, <strong>Lichen Ma</strong><sup>*</sup>, Yu He<sup>*</sup><span class="author-extra" id="authors-2606.27760">, Xiaolong Fu, Jingling Fu, Junshi Huang, Yan Li</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2606.27760" data-count="4" hidden>Show fewer authors</button></p>
-          <p class="paper-links"><a href="https://arxiv.org/abs/2606.27760">[Paper]</a> <a href="https://arxiv.org/pdf/2606.27760">[PDF]</a> <a href="https://link.springer.com/chapter/10.1007/978-3-032-37092-1_24">[Proceedings]</a></p>
+          <p class="paper-links"><a href="https://arxiv.org/abs/2606.27760">Paper</a> <a href="https://arxiv.org/pdf/2606.27760">PDF</a> <a href="https://link.springer.com/chapter/10.1007/978-3-032-37092-1_24">Proceedings</a></p>
           <p class="paper-summary">Enables efficient, end-to-end pixel-space image generation with a simple U-shaped Transformer and skip connections.</p>
           </div>
         </article>
@@ -188,7 +201,7 @@
           <p class="paper-meta"><span class="venue">NeurIPS 2026 · Accepted</span></p>
           <h4 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2603.15724">Meta-TTRL: A Metacognitive Framework for Self-Improving Test-Time Reinforcement Learning in Unified Multimodal Models</a></h4>
           <p class="authors" lang="en">Lit Sin Tan, Junzhe Chen, Xiaolong Fu, <strong>Lichen Ma</strong><span class="author-extra" id="authors-2603.15724">, Junshi Huang, Jianzhong Shi, Yan Li, Lijie Wen</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2603.15724" data-count="4" hidden>Show fewer authors</button></p>
-          <p class="paper-links"><a href="https://arxiv.org/abs/2603.15724">[Paper]</a> <a href="https://arxiv.org/pdf/2603.15724">[PDF]</a></p>
+          <p class="paper-links"><a href="https://arxiv.org/abs/2603.15724">Paper</a> <a href="https://arxiv.org/pdf/2603.15724">PDF</a></p>
           </div>
         </article>
         <article class="publication" data-paper-id="2609.29560" data-role="" data-status="accepted">
@@ -196,7 +209,7 @@
           <p class="paper-meta"><span class="venue">EMNLP 2026 · Findings</span></p>
           <h4 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2609.29560">Is Reasoning Always Useful? Rethinking Reasoning Utility in Universal Multimodal Embeddings</a></h4>
           <p class="authors" lang="en">Wenxiao Fan, Jingling Fu, Luohang Liu, Xinyuan Shan, <strong>Lichen Ma</strong><span class="author-extra" id="authors-2609.29560">, Yu He, Junshi Huang, Yan Li, Kan Li</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2609.29560" data-count="4" hidden>Show fewer authors</button></p>
-          <p class="paper-links"><a href="https://arxiv.org/abs/2609.29560">[Paper]</a> <a href="https://arxiv.org/pdf/2609.29560">[PDF]</a></p>
+          <p class="paper-links"><a href="https://arxiv.org/abs/2609.29560">Paper</a> <a href="https://arxiv.org/pdf/2609.29560">PDF</a></p>
           </div>
         </article>
         <article class="publication" data-paper-id="2605.10127" data-role="" data-status="accepted">
@@ -204,7 +217,7 @@
           <p class="paper-meta"><span class="venue">CVPR 2026 · Findings</span></p>
           <h4 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2605.10127">Fashion130K: An E-commerce Fashion Dataset for Outfit Generation with Unified Multi-modal Condition</a></h4>
           <p class="authors" lang="en">Yu He, Ting Zhu, Yichun Liu, <strong>Lichen Ma</strong><span class="author-extra" id="authors-2605.10127">, Xinyuan Shan, Jingling Fu, Yu Shi, Junshi Huang, Yan Li</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2605.10127" data-count="5" hidden>Show fewer authors</button></p>
-          <p class="paper-links"><a href="https://arxiv.org/abs/2605.10127">[Paper]</a> <a href="https://arxiv.org/pdf/2605.10127">[PDF]</a></p>
+          <p class="paper-links"><a href="https://arxiv.org/abs/2605.10127">Paper</a> <a href="https://arxiv.org/pdf/2605.10127">PDF</a></p>
           </div>
         </article>
         <h3 class="publication-group">Preprints</h3>
@@ -212,24 +225,24 @@
           <div class="paper-content">
           <p class="paper-meta"><span class="venue">arXiv · 2026 · Preprint</span><span class="author-role">Project Lead</span></p>
           <h4 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2608.16289">PosterText: Towards Unified Visual Text Generation and Editing for E-commerce Poster</a></h4>
-          <p class="authors" lang="en">Xiaoan Liu, <strong>Lichen Ma</strong><sup>*</sup>, Zipeng Guo<span class="author-extra" id="authors-2608.16289">, Yu He, Xiaoyan Su, Shaojie Guo, Jingling Fu, Xiaolong Fu, Hao Yang, Tongxuan Liu, Yu Guo, Fei Wang, Xinyi Liu, Yongjun Zhang, Junshi Huang</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2608.16289" data-count="12" hidden>Show fewer authors</button></p>
-          <p class="paper-links"><a href="https://arxiv.org/abs/2608.16289">[Paper]</a> <a href="https://arxiv.org/pdf/2608.16289">[PDF]</a></p>
+          <p class="authors" lang="en">Xiaoan Liu<sup>*</sup>, <strong>Lichen Ma</strong><sup>*</sup>, Zipeng Guo<span class="author-extra" id="authors-2608.16289">, Yu He, Xiaoyan Su, Shaojie Guo, Jingling Fu, Xiaolong Fu, Hao Yang, Tongxuan Liu, Yu Guo, Fei Wang, Xinyi Liu, Yongjun Zhang, Junshi Huang</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2608.16289" data-count="12" hidden>Show fewer authors</button></p>
+          <p class="paper-links"><a href="https://arxiv.org/abs/2608.16289">Paper</a> <a href="https://arxiv.org/pdf/2608.16289">PDF</a></p>
           </div>
         </article>
         <article class="publication" data-paper-id="2608.16284" data-role="Project Lead" data-status="preprint">
           <div class="paper-content">
           <p class="paper-meta"><span class="venue">arXiv · 2026 · Preprint</span><span class="author-role">Project Lead</span></p>
           <h4 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2608.16284">TransAnyText: Translating Arbitrary Text in E-commerce Images via Structured Visual Generation</a></h4>
-          <p class="authors" lang="en">Xiaoan Liu, <strong>Lichen Ma</strong><sup>*</sup>, Zipeng Guo<span class="author-extra" id="authors-2608.16284">, Yu He, Xiaoyan Su, Shaojie Guo, Hao Yang, Jingling Fu, Xiaolong Fu, Zhen Chen, Yu Guo, Fei Wang, Xinyi Liu, Yongjun Zhang, Ke Zhang, Junshi Huang</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2608.16284" data-count="13" hidden>Show fewer authors</button></p>
-          <p class="paper-links"><a href="https://arxiv.org/abs/2608.16284">[Paper]</a> <a href="https://arxiv.org/pdf/2608.16284">[PDF]</a></p>
+          <p class="authors" lang="en">Xiaoan Liu<sup>*</sup>, <strong>Lichen Ma</strong><sup>*</sup>, Zipeng Guo<span class="author-extra" id="authors-2608.16284">, Yu He, Xiaoyan Su, Shaojie Guo, Hao Yang, Jingling Fu, Xiaolong Fu, Zhen Chen, Yu Guo, Fei Wang, Xinyi Liu, Yongjun Zhang, Ke Zhang, Junshi Huang</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2608.16284" data-count="13" hidden>Show fewer authors</button></p>
+          <p class="paper-links"><a href="https://arxiv.org/abs/2608.16284">Paper</a> <a href="https://arxiv.org/pdf/2608.16284">PDF</a></p>
           </div>
         </article>
         <article class="publication" data-paper-id="2605.15741" data-role="Project Lead" data-status="preprint">
           <div class="paper-content">
           <p class="paper-meta"><span class="venue">arXiv · 2026 · Preprint</span><span class="author-role">Project Lead</span></p>
           <h4 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2605.15741">HyperDiT: Hyper-Connected Transformers for High-Fidelity Pixel-Space Diffusion</a></h4>
-          <p class="authors" lang="en">Yu He, <strong>Lichen Ma</strong><sup>*</sup>, Zipeng Guo<span class="author-extra" id="authors-2605.15741">, Xinyuan Shan, Jingling Fu, Dong Chen, Junshi Huang, Yan Li</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2605.15741" data-count="5" hidden>Show fewer authors</button></p>
-          <p class="paper-links"><a href="https://arxiv.org/abs/2605.15741">[Paper]</a> <a href="https://arxiv.org/pdf/2605.15741">[PDF]</a></p>
+          <p class="authors" lang="en">Yu He<sup>*</sup>, <strong>Lichen Ma</strong><sup>*</sup>, Zipeng Guo<span class="author-extra" id="authors-2605.15741">, Xinyuan Shan, Jingling Fu, Dong Chen, Junshi Huang, Yan Li</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2605.15741" data-count="5" hidden>Show fewer authors</button></p>
+          <p class="paper-links"><a href="https://arxiv.org/abs/2605.15741">Paper</a> <a href="https://arxiv.org/pdf/2605.15741">PDF</a></p>
           <p class="paper-summary">Connects semantic representations and pixel details through cross-scale interactions to improve generation fidelity.</p>
           </div>
         </article>
@@ -237,8 +250,8 @@
           <div class="paper-content">
           <p class="paper-meta"><span class="venue">arXiv · 2025 · Preprint</span><span class="author-role">Project Lead</span></p>
           <h4 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2510.07721">RePainter: Empowering E-commerce Object Removal via Spatial-matting Reinforcement Learning</a></h4>
-          <p class="authors" lang="en">Zipeng Guo, <strong>Lichen Ma</strong><sup>*</sup>, Xiaolong Fu<span class="author-extra" id="authors-2510.07721">, Gaojing Zhou, Lan Yang, Yuchen Zhou, Linkai Liu, Yu He, Ximan Liu, Shiping Dong, Jingling Fu, Zhen Chen, Yu Shi, Junshi Huang, Jason Li, Chao Gou</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2510.07721" data-count="13" hidden>Show fewer authors</button></p>
-          <p class="paper-links"><a href="https://arxiv.org/abs/2510.07721">[Paper]</a> <a href="https://arxiv.org/pdf/2510.07721">[PDF]</a></p>
+          <p class="authors" lang="en">Zipeng Guo<sup>*</sup>, <strong>Lichen Ma</strong><sup>*</sup>, Xiaolong Fu<span class="author-extra" id="authors-2510.07721">, Gaojing Zhou, Lan Yang, Yuchen Zhou, Linkai Liu, Yu He, Ximan Liu, Shiping Dong, Jingling Fu, Zhen Chen, Yu Shi, Junshi Huang, Jason Li, Chao Gou</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2510.07721" data-count="13" hidden>Show fewer authors</button></p>
+          <p class="paper-links"><a href="https://arxiv.org/abs/2510.07721">Paper</a> <a href="https://arxiv.org/pdf/2510.07721">PDF</a></p>
           <p class="paper-summary">Combines spatial-matting guidance with reinforcement learning to improve object removal and background inpainting in e-commerce images.</p>
           </div>
         </article>
@@ -246,8 +259,8 @@
           <div class="paper-content">
           <p class="paper-meta"><span class="venue">arXiv · 2025 · Preprint</span><span class="author-role">Project Lead</span></p>
           <h4 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2509.23352">Dynamic-TreeRPO: Breaking the Independent Trajectory Bottleneck with Structured Sampling</a></h4>
-          <p class="authors" lang="en">Xiaolong Fu, <strong>Lichen Ma</strong><sup>*</sup>, Zipeng Guo<span class="author-extra" id="authors-2509.23352">, ShiPing Dong, Lan Yang, Tan Lit Sin, Gaojing Zhou, Yu He, Jingling Fu, Shizhe Zhou, Junshi Huang, Jason Li</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2509.23352" data-count="9" hidden>Show fewer authors</button></p>
-          <p class="paper-links"><a href="https://arxiv.org/abs/2509.23352">[Paper]</a> <a href="https://arxiv.org/pdf/2509.23352">[PDF]</a></p>
+          <p class="authors" lang="en">Xiaolong Fu<sup>*</sup>, <strong>Lichen Ma</strong><sup>*</sup>, Zipeng Guo<span class="author-extra" id="authors-2509.23352">, ShiPing Dong, Lan Yang, Tan Lit Sin, Gaojing Zhou, Yu He, Jingling Fu, Shizhe Zhou, Junshi Huang, Jason Li</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2509.23352" data-count="9" hidden>Show fewer authors</button></p>
+          <p class="paper-links"><a href="https://arxiv.org/abs/2509.23352">Paper</a> <a href="https://arxiv.org/pdf/2509.23352">PDF</a></p>
           <p class="paper-summary">Shares generation trajectories through tree-structured sampling and combines supervised fine-tuning with reinforcement learning for more efficient exploration during post-training.</p>
           </div>
         </article>
@@ -256,7 +269,7 @@
           <p class="paper-meta"><span class="venue">arXiv · 2024 · Preprint</span></p>
           <h4 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2412.17225">CharGen: High Accurate Character-Level Visual Text Generation Model with MultiModal Encoder</a></h4>
           <p class="authors" lang="en"><strong>Lichen Ma</strong>, Tiezhu Yue, Pei Fu<span class="author-extra" id="authors-2412.17225">, Yujie Zhong, Kai Zhou, Xiaoming Wei, Jie Hu</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2412.17225" data-count="4" hidden>Show fewer authors</button></p>
-          <p class="paper-links"><a href="https://arxiv.org/abs/2412.17225">[Paper]</a> <a href="https://arxiv.org/pdf/2412.17225">[PDF]</a></p>
+          <p class="paper-links"><a href="https://arxiv.org/abs/2412.17225">Paper</a> <a href="https://arxiv.org/pdf/2412.17225">PDF</a></p>
           <p class="paper-summary">Improves visual text generation and editing accuracy through character-level multimodal encoding and perceptual supervision.</p>
           </div>
         </article>
@@ -267,7 +280,7 @@
           <p class="paper-meta"><span class="venue">arXiv · 2026 · Preprint</span></p>
           <h4 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2609.36828">Calibrate the Decisions That Change the Future: On-Policy Post-Training Quantization for Multimodal Large Language Models</a></h4>
           <p class="authors" lang="en">Wenxiao Fan, Jingling Fu, <strong>Lichen Ma</strong><span class="author-extra" id="authors-2609.36828">, Yu He, Luohang Liu, Jinbao Xue, Ke Zhang, Junshi Huang, Kan Li</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2609.36828" data-count="6" hidden>Show fewer authors</button></p>
-          <p class="paper-links"><a href="https://arxiv.org/abs/2609.36828">[Paper]</a> <a href="https://arxiv.org/pdf/2609.36828">[PDF]</a></p>
+          <p class="paper-links"><a href="https://arxiv.org/abs/2609.36828">Paper</a> <a href="https://arxiv.org/pdf/2609.36828">PDF</a></p>
           </div>
         </article>
         <article class="publication" data-paper-id="2609.26092" data-role="" data-status="preprint">
@@ -275,7 +288,7 @@
           <p class="paper-meta"><span class="venue">arXiv · 2026 · Preprint</span></p>
           <h4 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2609.26092">Match One, Learn with Graph: One-to-Graph Query Collaboration with Backward Sharing for Object Detection</a></h4>
           <p class="authors" lang="en">Wenxiao Fan, Jingling Fu, Luohang Liu, <strong>Lichen Ma</strong><span class="author-extra" id="authors-2609.26092">, Yu He, Zhiyang Yu, Weishan Bi, Junshi Huang, Yan Li, Gu Simiu, Kan Li</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2609.26092" data-count="7" hidden>Show fewer authors</button></p>
-          <p class="paper-links"><a href="https://arxiv.org/abs/2609.26092">[Paper]</a> <a href="https://arxiv.org/pdf/2609.26092">[PDF]</a></p>
+          <p class="paper-links"><a href="https://arxiv.org/abs/2609.26092">Paper</a> <a href="https://arxiv.org/pdf/2609.26092">PDF</a></p>
           </div>
         </article>
         <article class="publication" data-paper-id="2608.21885" data-role="" data-status="preprint">
@@ -283,7 +296,7 @@
           <p class="paper-meta"><span class="venue">arXiv · 2026 · Preprint</span></p>
           <h4 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2608.21885">Pixel-Space Diffusion via Observation Operators</a></h4>
           <p class="authors" lang="en">Shaojie Guo, <strong>Lichen Ma</strong>, Haoyang Tong<span class="author-extra" id="authors-2608.21885">, Yu He, Zipeng Guo, Xiaoan Liu, Feng Yan, Yu Guo, Fei Wang, Junshi Huang, Yan Wang</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2608.21885" data-count="8" hidden>Show fewer authors</button></p>
-          <p class="paper-links"><a href="https://arxiv.org/abs/2608.21885">[Paper]</a> <a href="https://arxiv.org/pdf/2608.21885">[PDF]</a></p>
+          <p class="paper-links"><a href="https://arxiv.org/abs/2608.21885">Paper</a> <a href="https://arxiv.org/pdf/2608.21885">PDF</a></p>
           </div>
         </article>
         <article class="publication" data-paper-id="2608.05811" data-role="" data-status="preprint">
@@ -291,7 +304,7 @@
           <p class="paper-meta"><span class="venue">arXiv · 2026 · Preprint</span></p>
           <h4 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2608.05811">Energy-Guided Flow Matching</a></h4>
           <p class="authors" lang="en">Haoyang Tong, Yu He, Fang Li, <strong>Lichen Ma</strong><span class="author-extra" id="authors-2608.05811">, Jingling Fu, Dong Chen, Zhen Chen, Junshi Huang, Jie Cao</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2608.05811" data-count="5" hidden>Show fewer authors</button></p>
-          <p class="paper-links"><a href="https://arxiv.org/abs/2608.05811">[Paper]</a> <a href="https://arxiv.org/pdf/2608.05811">[PDF]</a></p>
+          <p class="paper-links"><a href="https://arxiv.org/abs/2608.05811">Paper</a> <a href="https://arxiv.org/pdf/2608.05811">PDF</a></p>
           </div>
         </article>
         <article class="publication" data-paper-id="2608.03216" data-role="" data-status="preprint">
@@ -299,7 +312,7 @@
           <p class="paper-meta"><span class="venue">arXiv · 2026 · Preprint</span></p>
           <h4 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2608.03216">iFAN: Inference-Aware Learning for Plain Mask Transformers</a></h4>
           <p class="authors" lang="en">Fang Li, Yu He, Haoyang Tong, <strong>Lichen Ma</strong><span class="author-extra" id="authors-2608.03216">, Jingling Fu, Wenxiao Fan, Tongxuan Liu, Luohang Liu, Ke Zhang, Junshi Huang</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2608.03216" data-count="6" hidden>Show fewer authors</button></p>
-          <p class="paper-links"><a href="https://arxiv.org/abs/2608.03216">[Paper]</a> <a href="https://arxiv.org/pdf/2608.03216">[PDF]</a></p>
+          <p class="paper-links"><a href="https://arxiv.org/abs/2608.03216">Paper</a> <a href="https://arxiv.org/pdf/2608.03216">PDF</a></p>
           </div>
         </article>
         <article class="publication" data-paper-id="2608.01930" data-role="" data-status="preprint">
@@ -307,7 +320,7 @@
           <p class="paper-meta"><span class="venue">arXiv · 2026 · Preprint</span></p>
           <h4 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2608.01930">Recompute or Reuse? Diagnosing and Mitigating Textual Shortcuts in VLM Self-Reflection</a></h4>
           <p class="authors" lang="en">Wenxiao Fan, Jingling Fu, Fang Li, Luohang Liu, Yu He, <strong>Lichen Ma</strong><span class="author-extra" id="authors-2608.01930">, Zhiyang Yu, Weishan Bi, Junshi Huang, Yan Li, Gu Simiu, Kan Li</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2608.01930" data-count="6" hidden>Show fewer authors</button></p>
-          <p class="paper-links"><a href="https://arxiv.org/abs/2608.01930">[Paper]</a> <a href="https://arxiv.org/pdf/2608.01930">[PDF]</a></p>
+          <p class="paper-links"><a href="https://arxiv.org/abs/2608.01930">Paper</a> <a href="https://arxiv.org/pdf/2608.01930">PDF</a></p>
           </div>
         </article>
         <article class="publication" data-paper-id="2605.14552" data-role="" data-status="preprint">
@@ -315,7 +328,7 @@
           <p class="paper-meta"><span class="venue">arXiv · 2026 · Preprint</span></p>
           <h4 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2605.14552">LiWi: Layering in the Wild</a></h4>
           <p class="authors" lang="en">Yu He, Fang Li, Haoyang Tong, <strong>Lichen Ma</strong><span class="author-extra" id="authors-2605.14552">, Xinyuan Shan, Jingling Fu, Dong Chen, Luohang Liu, Junshi Huang, Yan Li</span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="authors-2605.14552" data-count="6" hidden>Show fewer authors</button></p>
-          <p class="paper-links"><a href="https://arxiv.org/abs/2605.14552">[Paper]</a> <a href="https://arxiv.org/pdf/2605.14552">[PDF]</a></p>
+          <p class="paper-links"><a href="https://arxiv.org/abs/2605.14552">Paper</a> <a href="https://arxiv.org/pdf/2605.14552">PDF</a></p>
           </div>
         </article>
 
